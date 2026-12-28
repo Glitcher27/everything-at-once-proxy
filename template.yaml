@@ -1,0 +1,510 @@
+# ══════════════ МОДУЛИ ══════════════
+# Выключенный модуль закомментирован префиксом в начале строки. Включить вручную:
+# заменить префикс (вместе с пробелом) на пустоту во всём файле и вписать свои значения.
+#   "#warp "         WARP WireGuard (свой ключ)
+#   "#masque "       WARP MASQUE (свой ключ, отдельная регистрация)
+#   "#cf "           группа Cloudflare: включить вместе с warp и/или masque
+#   "#llimonix "     relay-серверы Llimonix (требует warp)
+#   "#llimonix-mq "  они же через MASQUE (требует llimonix и masque)
+#   "#proton "       ProtonVPN (свой ключ)
+
+# ── Ваши данные ──
+#warp x-warp-private-key: &warp-private-key ВАШ_PRIVATE_KEY  # @user:warp-private-key
+#warp x-warp-ipv6: &warp-ipv6 "ВАШ_IPV6"  # @user:warp-ipv6
+#warp x-warp-reserved: &warp-reserved [0, 0, 0]  # @user:warp-reserved
+#masque x-masque-private-key: &masque-private-key ВАШ_MASQUE_KEY  # @user:masque-private-key
+#masque x-masque-ipv6: &masque-ipv6 "ВАШ_MASQUE_IPV6"  # @user:masque-ipv6
+#proton x-proton-private-key: &proton-private-key ВАШ_PROTON_KEY  # @user:proton-private-key
+
+# ── Общие ключи Cloudflare ──
+x-warp-public-key: &warp-public-key bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+x-masque-public-key: &masque-public-key MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+
+# ── Заготовки обфускации ──
+x-i1-a: &i1-a <b 0xc5000000010826d86f66ad7ce163000044d0281711d7710685a10bafa4d241fe2c9bf06b04d70fe08bf8179abba90d0b6a9669fe8afae5600934c2da89bcbd3c5546914323abe59e17963d18214487c24351a70f9e249d46481879825301cd0e271277d7461827f2237b6ddfda7becd1402ab7520c61bf00089f5539dea5080f287906faa23ca79ed139baa90ca7362038477e9947194c2e7285e649bd4072f5caad7a09e18ccac98a8e5d128ceb389274ec4ec83ad2df56c7bcf6f31ac46915a7d793983af1a09e7c14857efcd67f66b7c6c7caec9bfb94ce69eda984acf7d03418ffde28dfc83564b0fbd9c87da81a7c3a7d92aefb99ce6b839fb034c68f35b5c9a1c65d14e1db5d8431224f4fc46f2ff65805c69d4e6fd63b7980a938f6338ab4f5716b17730e718128fd03023cbe67e8a2333a65b9136a1a546070f62e202cd65b000fa46d8c78161fc13d231c336116bc13bcc6af8b1bce505cb47541b0b4e92ba9bc6fc1e33be808d39c97d21722cb6d13a24ab2438c6527495bded7173337a96db10e7c7cb0dff3855dba80665ff5a8f371d4d4dcb8bfbc5d51c9c882b21381c0c18b95e5372138a4c21d52255528ce197fbeb16e2d582a47cc9e19bdb50ac8df0c8984a0b302bb6e3076c26532d264a73bd3fb169d16b0ce290ed1ccb0b7b8f9030e6631ddeb5f26c69a115c89535bdacb2ce8b452d1ced9f9a89c36592bfabf4d7d037f7ed1acc846e42a7649d2abe188b10a8f3bd5b85b22b0509cb4f5ce0d43895ce52b4ca13828210ef6cf71f6cd3b6372a54ee2a49c7eee576b79f9dec4547fe91fc156d57ab0ccbfd727ebe0a825e22ce4c1a002b148481e9654db6cd53b1c24a690772e23dcf5a4c5a4fb955adfc0532d7ca36ab577929db56865b1ecb89667f5289ff0a9824d4c28045b95c06edae09429d80d2d2badc30a19acbe7e82a56ba99fb3e3238ee1e72a2445910be5d28b59337194b29256288c3ad2808f435dd46bebd9b0ccd1e7c4d0f8df811c80baa0d2f6b351e793308498bc30e5dbcab406e23776e22d97ce4ab5e963d0676e376baa13ae43d25c0d3bea1b4798afabadd78709768b9de5deba8217d744f5958d44cacf42d7ea3733375df16cded5701c6c8e8db8416c440aa1cb5db684a1a4f39e24038b90ddd35b1e5fa2c10a79180023c81b4e6bdcce0ed63357005e180b1312e5d4b33d292ca2e9bdbbae747ba15b4fc17e79d01b0c9329d201d5a64f7967832b67a8c673ca8f125c12be31d4fc22104f3e0621fa50ccc228d6bb688c3d2deb56ce547a700100b010d84d90878dc51fe67247e732ec6db944c6cec4b1608d71b0f8d471772bde6a153768fe53c9d2bf5a33630e8bdddffe8ae90ce852fb5263bd6a61df140b0fe114cca39a292e82ef0a7e4f4638b999e465e22c875bbd0310e275bb70e4f66d8da235d93011208d7dec3ead4e826d53518b53b600d30fc40ba74ebff0f6e5b99756f594827b4c18fa54d7840156b485d1c4246a78fea594fad626fb6fb7a40ecb6e3a4957a051a43bdd34ffb576dea0c55b7227df74bdd71ad9f2e28b24bee3aaafe8123f1794e7b9d67093fc1bea931f54453d9e8ceec8d568052d99a1cb2ab051ff496eaa4122156a8dd261a9da2db64c0e9555ac657794c9ff46e6c3eb7ea57dfd762033fc094e2449baf2ae5772829d0cadd95565c74015ced5bc1d559c99ec28e2799e47f0a53589cc936ce094f5e18fccd7c97ad8cff05346cf5588cbb7afa1e3>
+x-i1-b: &i1-b <b 0xc20000000101e700002e78d2e50df5e736a0a38926eafe0301e08a53abdd24a2801b0e62d858330c6ee8710589c321c87c105dfe73aab654>
+x-i1-c: &i1-c <b 0x494e56495445207369703a626f624062696c6f78692e636f6d205349502f322e300d0a5669613a205349502f322e302f55445020706333332e61746c616e74612e636f6d3b6272616e63683d7a39684734624b3737366173646864730d0a4d61782d466f7277617264733a2037300d0a546f3a20426f62203c7369703a626f624062696c6f78692e636f6d3e0d0a46726f6d3a20416c696365203c7369703a616c6963654061746c616e74612e636f6d3e3b7461673d313932383330313737340d0a43616c6c2d49443a20613834623463373665363637313040706333332e61746c616e74612e636f6d0d0a435365713a2033313431353920494e564954450d0a436f6e746163743a203c7369703a616c69636540706333332e61746c616e74612e636f6d3e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f7364700d0a436f6e74656e742d4c656e6774683a20300d0a0d0a>
+x-i2-c: &i2-c <b 0x5349502f322e302031303020547279696e670d0a5669613a205349502f322e302f55445020706333332e61746c616e74612e636f6d3b6272616e63683d7a39684734624b3737366173646864730d0a546f3a20426f62203c7369703a626f624062696c6f78692e636f6d3e0d0a46726f6d3a20416c696365203c7369703a616c6963654061746c616e74612e636f6d3e3b7461673d313932383330313737340d0a43616c6c2d49443a20613834623463373665363637313040706333332e61746c616e74612e636f6d0d0a435365713a2033313431353920494e564954450d0a436f6e74656e742d4c656e6774683a20300d0a0d0a>
+x-i1-proton: &i1-proton <b 0xce000000010897a297ecc34cd6dd000044d0ec2e2e1ea2991f467ace4222129b5a098823784694b4897b9986ae0b7280135fa85e196d9ad980b150122129ce2a9379531b0fd3e871ca5fdb883c369832f730e272d7b8b74f393f9f0fa43f11e510ecb2219a52984410c204cf875585340c62238e14ad04dff382f2c200e0ee22fe743b9c6b8b043121c5710ec289f471c91ee414fca8b8be8419ae8ce7ffc53837f6ade262891895f3f4cecd31bc93ac5599e18e4f01b472362b8056c3172b513051f8322d1062997ef4a383b01706598d08d48c221d30e74c7ce000cdad36b706b1bf9b0607c32ec4b3203a4ee21ab64df336212b9758280803fcab14933b0e7ee1e04a7becce3e2633f4852585c567894a5f9efe9706a151b615856647e8b7dba69ab357b3982f554549bef9256111b2d67afde0b496f16962d4957ff654232aa9e845b61463908309cfd9de0a6abf5f425f577d7e5f6440652aa8da5f73588e82e9470f3b21b27b28c649506ae1a7f5f15b876f56abc4615f49911549b9bb39dd804fde182bd2dcec0c33bad9b138ca07d4a4a1650a2c2686acea05727e2a78962a840ae428f55627516e73c83dd8893b02358e81b524b4d99fda6df52b3a8d7a5291326e7ac9d773c5b43b8444554ef5aea104a738ed650aa979674bbed38da58ac29d87c29d387d80b526065baeb073ce65f075ccb56e47533aef357dceaa8293a523c5f6f790be90e4731123d3c6152a70576e90b4ab5bc5ead01576c68ab633ff7d36dcde2a0b2c68897e1acfc4d6483aaaeb635dd63c96b2b6a7a2bfe042f6aed82e5363aa850aace12ee3b1a93f30d8ab9537df483152a5527faca21efc9981b304f11fc95336f5b9637b174c5a0659e2b22e159a9fed4b8e93047371175b1d6d9cc8ab745f3b2281537d1c75fb9451871864efa5d184c38c185fd203de206751b92620f7c369e031d2041e152040920ac2c5ab5340bfc9d0561176abf10a147287ea90758575ac6a9f5ac9f390d0d5b23ee12af583383d994e22c0cf42383834bcd3ada1b3825a0664d8f3fb678261d57601ddf94a8a68a7c273a18c08aa99c7ad8c6c42eab67718843597ec9930457359dfdfbce024afc2dcf9348579a57d8d3490b2fa99f278f1c37d87dad9b221acd575192ffae1784f8e60ec7cee4068b6b988f0433d96d6a1b1865f4e155e9fe020279f434f3bf1bd117b717b92f6cd1cc9bea7d45978bcc3f24bda631a36910110a6ec06da35f8966c9279d130347594f13e9e07514fa370754d1424c0a1545c5070ef9fb2acd14233e8a50bfc5978b5bdf8bc1714731f798d21e2004117c61f2989dd44f0cf027b27d4019e81ed4b5c31db347c4a3a4d85048d7093cf16753d7b0d15e078f5c7a5205dc2f87e330a1f716738dce1c6180e9d02869b5546f1c4d2748f8c90d9693cba4e0079297d22fd61402dea32ff0eb69ebd65a5d0b687d87e3a8b2c42b648aa723c7c7daf37abcc4bb85caea2ee8f55bec20e913b3324ab8f5c3304f820d42ad1b9f2ffc1a3af9927136b4419e1e579ab4c2ae3c776d293d397d575df181e6cae0a4ada5d67ecea171cca3288d57c7bbdaee3befe745fb7d634f70386d873b90c4d6c6596bb65af68f9e5121e67ebf0d89d3c909ceedfb32ce9575a7758ff080724e1ab5d5f43074ecb53a479af21ed03d7b6899c36631c0166f9d47e5e1d4528a5d3d3f744029c4b1c190cbfbad06f5f83f7ad0429fa9a2719c56ffe3783460e166de2d8>
+
+# @user:warp-presets
+#warp x-awg-a: &awg-a
+#warp   jc: 6
+#warp   jmin: 10
+#warp   jmax: 50
+#warp   s1: 0
+#warp   s2: 0
+#warp   h1: 1
+#warp   h2: 2
+#warp   h3: 3
+#warp   h4: 4
+#warp   i1: *i1-a
+#warp x-awg-b: &awg-b
+#warp   jc: 6
+#warp   jmin: 10
+#warp   jmax: 50
+#warp   s1: 0
+#warp   s2: 0
+#warp   h1: 1
+#warp   h2: 2
+#warp   h3: 3
+#warp   h4: 4
+#warp   i1: *i1-b
+#warp x-awg-c: &awg-c
+#warp   jc: 6
+#warp   jmin: 10
+#warp   jmax: 50
+#warp   s1: 0
+#warp   s2: 0
+#warp   h1: 1
+#warp   h2: 2
+#warp   h3: 3
+#warp   h4: 4
+#warp   i1: *i1-c
+#warp   i2: *i2-c
+
+#proton x-amnezia-proton-common: &amnezia-proton-common
+#proton   version: 3
+#proton   jc: 3
+#proton   jmin: 1
+#proton   jmax: 3
+#proton   s1: 0
+#proton   s2: 0
+#proton   h1: 1
+#proton   h2: 2
+#proton   h3: 3
+#proton   h4: 4
+#proton   i1: *i1-proton
+
+# ── DNS-профили для прокси ──
+x-geoblock-dns: &geoblock-dns [https://dns.zapret.moe/dns-query]  # @user:warp-dns
+#proton x-proton-dns: &proton-dns [10.2.0.1, 2a07:b944::2:1]
+
+# ── Кольца цепи (имена групп для dialer-proxy) ──
+x-ring-1: &ring-1 "Кольцо 1"
+x-ring-2: &ring-2 "Кольцо 2"
+
+# ── Шаблоны прокси ──
+#warp x-warp-common: &warp-common
+#warp   dialer-proxy: *ring-1   # кольцо 2: Cloudflare → кольцо 1
+#warp   type: wireguard
+#warp   ip: 172.16.0.2
+#warp   ipv6: *warp-ipv6
+#warp   private-key: *warp-private-key
+#warp   public-key: *warp-public-key
+#warp   reserved: *warp-reserved
+#warp   allowed-ips: ['0.0.0.0/0', '::/0']
+#warp   udp: true
+#warp   mtu: 1280
+#warp   remote-dns-resolve: true
+#warp   dns: *geoblock-dns
+#warp   amnezia-wg-option: *awg-a
+
+#llimonix x-warp-common-ll: &warp-common-ll
+#llimonix   <<: *warp-common
+#llimonix   dns: [1.1.1.1]
+#llimonix   dialer-proxy: *ring-2   # кольцо 3: Llimonix → кольцо 2
+
+#masque x-warp-masque: &warp-masque
+#masque   dialer-proxy: *ring-1   # кольцо 2: Cloudflare → кольцо 1
+#masque   type: masque
+#masque   sni: microsoft.com
+#masque   private-key: *masque-private-key
+#masque   public-key: *masque-public-key
+#masque   ip: 172.16.0.2
+#masque   ipv6: *masque-ipv6
+#masque   udp: true
+#masque   remote-dns-resolve: true
+#masque   dns: *geoblock-dns
+
+#llimonix-mq x-warp-masque-ll: &warp-masque-ll
+#llimonix-mq   <<: *warp-masque
+#llimonix-mq   dns: [1.1.1.1]
+#llimonix-mq   dialer-proxy: *ring-2   # кольцо 3: Llimonix → кольцо 2
+
+#proton x-proton-common: &proton-common
+#proton   dialer-proxy: *ring-2   # кольцо 3: Proton → кольцо 2
+#proton   type: wireguard
+#proton   port: 51820
+#proton   ip: 10.2.0.2/32
+#proton   allowed-ips: ['0.0.0.0/0', '::/0']
+#proton   udp: true
+#proton   mtu: 1420
+#proton   remote-dns-resolve: true
+#proton   amnezia-wg-option: *amnezia-proton-common
+
+# ── Шаблоны подписок и автогрупп ──
+x-provider-common: &provider-common
+  type: http
+  interval: 86400
+  proxy: *ring-1            # обновление подписок через кольцо 1
+  override:
+    dialer-proxy: *ring-1   # кольцо 2: все узлы подписок → кольцо 1
+  header:
+    User-Agent: ["clash.meta"]
+  health-check:
+    enable: true
+    url: https://www.gstatic.com/generate_204
+    interval: 900
+    lazy: true
+
+x-url-test-common: &url-test-common
+  type: url-test
+  empty-fallback: REJECT   # пустая группа блокирует, а не пускает напрямую
+  url: https://www.gstatic.com/generate_204
+  interval: 900
+  lazy: true
+
+listeners:
+  - name: local-socks
+    type: socks
+    port: 1984
+    listen: 127.0.0.1
+    udp: true
+    proxy: Все
+
+proxies:
+#masque   # ── WARP-masque ──
+#masque   - name: "[🎭] WARP-MASQUE QUIC"
+#masque     <<: *warp-masque
+#masque     server: 162.159.198.2
+#masque     port: 443
+#masque   - name: "[🎭] WARP-MASQUE H2"
+#masque     <<: *warp-masque
+#masque     server: 162.159.198.2
+#masque     port: 443
+#masque     network: h2
+#warp   # ── WARP: эндпоинты × заготовки ──
+#warp   - {name: "[⭐] 8.6.112.10:1701", <<: *warp-common, server: 8.6.112.10, port: 1701}
+#warp   - {name: "[⭐] 8.6.112.10:1701 alt1", <<: *warp-common, server: 8.6.112.10, port: 1701, amnezia-wg-option: *awg-b}
+#warp   - {name: "[⭐] 8.6.112.10:1701 alt2", <<: *warp-common, server: 8.6.112.10, port: 1701, amnezia-wg-option: *awg-c}
+#warp   - {name: "[⭐] 188.114.96.2:1070", <<: *warp-common, server: 188.114.96.2, port: 1070}
+#warp   - {name: "[⭐] 188.114.96.2:1070 alt1", <<: *warp-common, server: 188.114.96.2, port: 1070, amnezia-wg-option: *awg-b}
+#warp   - {name: "[⭐] 188.114.96.2:1070 alt2", <<: *warp-common, server: 188.114.96.2, port: 1070, amnezia-wg-option: *awg-c}
+#warp   - {name: "[⭐] 8.6.112.10:908", <<: *warp-common, server: 8.6.112.10, port: 908}
+#warp   - {name: "[⭐] 8.6.112.10:908 alt1", <<: *warp-common, server: 8.6.112.10, port: 908, amnezia-wg-option: *awg-b}
+#warp   - {name: "[⭐] 8.6.112.10:908 alt2", <<: *warp-common, server: 8.6.112.10, port: 908, amnezia-wg-option: *awg-c}
+#llimonix   # ── Llimonix relay ──
+#llimonix   - name: "[🌍] 🇳🇱 Нидерланды"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: nl.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] 🇵🇱 Польша"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: pl.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] 🇷🇺 Россия"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: ru0.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] 🇫🇮 Финляндия"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: fi.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] 🇩🇪 Германия"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: de.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] 🇱🇻 Латвия"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: lv.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] 🇪🇪 Эстония"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: ee.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] TEL 🇵🇱 Польша"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: tel.pl.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] TEL 🇫🇮 Финляндия"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: tel.fi.llimonix.pw
+#llimonix     port: 500
+#llimonix   - name: "[🌍] TEL 🇩🇪 Германия"
+#llimonix     <<: *warp-common-ll
+#llimonix     server: tel.de.llimonix.pw
+#llimonix     port: 500
+#llimonix-mq   - name: "[🌍 MQ] 🇳🇱 Нидерланды"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: nl.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] 🇵🇱 Польша"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: pl.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] 🇷🇺 Россия"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: ru0.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] 🇫🇮 Финляндия"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: fi.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] 🇩🇪 Германия"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: de.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] 🇱🇻 Латвия"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: lv.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] 🇪🇪 Эстония"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: ee.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] TEL 🇵🇱 Польша"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: tel.pl.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] TEL 🇫🇮 Финляндия"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: tel.fi.llimonix.pw
+#llimonix-mq     port: 443
+#llimonix-mq   - name: "[🌍 MQ] TEL 🇩🇪 Германия"
+#llimonix-mq     <<: *warp-masque-ll
+#llimonix-mq     server: tel.de.llimonix.pw
+#llimonix-mq     port: 443
+#proton   # ── Proton: адреса и public-key серверов общие, ключ ваш ──
+#proton   - name: "🇳🇱 Proton PC NL"
+#proton     <<: *proton-common
+#proton     server: 185.183.33.11
+#proton     ipv6: 2a07:b944::2:2/128
+#proton     private-key: *proton-private-key
+#proton     public-key: KJ7R+L65d6HOlSCMvQKFEbEzWga5MtlR24Plh7afIGI=
+#proton     dns: *proton-dns
+#proton   - name: "🇯🇵 Proton PC JP"
+#proton     <<: *proton-common
+#proton     server: 37.19.205.150
+#proton     ipv6: 2a07:b944::2:2/128
+#proton     private-key: *proton-private-key
+#proton     public-key: msLecK3aleRQCD0sfE3c7J5LlX0s2p3y5fp1BTUgczs=
+#proton     dns: *proton-dns
+#proton   # ── Proton Universal configs (alt) ──
+#proton   - name: "🇸🇬 Proton Uni SG"
+#proton     <<: *proton-common
+#proton     server: 134.82.69.3
+#proton     private-key: *proton-private-key
+#proton     public-key: /42HUsB+b6HgXsXGnh2QaxvmENK7vq+jrtHrM+6mUzg=
+#proton     dns: [10.2.0.1]
+  # @user:proxies
+
+  # ── Локальные прокси ──
+  - name: "BYEDPI"
+    type: socks5
+    server: 127.0.0.1
+    port: 1080
+    udp: true
+
+  # ── Отдельный DIRECT для кольца 2 (не путать с «🔓 Без VPN» из кольца 1) ──
+  - name: "Без VPN"
+    type: direct
+
+proxy-providers:
+  prihs-mifa:
+    <<: *provider-common
+    url: "https://vpnsvpns.github.io/Prihs/mifa.json"
+  igareck-white:
+    <<: *provider-common
+    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/WHITE-CIDR-RU-all.txt"
+  igareck-black:
+    <<: *provider-common
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/BLACK_SS%2BAll_RUS.txt"
+  bunker:
+    <<: *provider-common
+    url: "https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt"
+  pizduk-mix:
+    <<: *provider-common
+    url: "https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/Mixer"
+  nzea-subscription:
+    <<: *provider-common
+    url: "https://raw.githubusercontent.com/nzea243/nzpn_2.0_test/refs/heads/main/wl_228.txt"
+  nova-vpn:
+    <<: *provider-common
+    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20AUTO%F0%9F%8E%84"
+  openproxylist:
+    <<: *provider-common
+    url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt"
+  # @user:providers
+
+  # ── Кольцо 3: Shadowmere (слабая обфускация, не входит в кольцо 2) ──
+  shadowmere:
+    <<: *provider-common
+    proxy: *ring-2            # обновление подписки через кольцо 2
+    override:
+      dialer-proxy: *ring-2   # перекрывает кольцо 1 из provider-common
+    url: "https://shadowmere.xyz/api/b64sub/"
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  default-nameserver: [1.1.1.1, 77.88.8.8]
+  nameserver: [https://1.1.1.1/dns-query]  # @user:global-dns
+  direct-nameserver: [77.88.8.8, 77.88.8.1]   # Яндекс DNS
+  proxy-server-nameserver:
+    - https://1.1.1.1/dns-query
+    - 77.88.8.8                                # резервный DNS (Яндекс)
+
+geodata-mode: true
+geox-url:
+  geoip: "https://github.com/1andrevich/Re-filter-lists/releases/latest/download/geoip.dat"
+  geosite: "https://github.com/1andrevich/Re-filter-lists/releases/latest/download/geosite.dat"
+  #mmdb: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country-lite.mmdb"
+  #asn: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb"
+
+proxy-groups:
+  # ==================== ВАРИАНТ 1: Ручной / Авто ====================
+  # Подписки
+  # - {name: Prihs Mifa, type: select, use: [prihs-mifa]}
+  # - {name: "⚡ Авто (Prihs Mifa)", <<: *url-test-common, use: [prihs-mifa], hidden: true}
+  # - {name: "Prihs Mifa Режим", type: select, proxies: [Prihs Mifa, "⚡ Авто (Prihs Mifa)"]}
+  # - {name: Prihs Mifa без RU, type: select, use: [prihs-mifa], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (Prihs Mifa)", <<: *url-test-common, use: [prihs-mifa], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "Prihs Mifa без RU Режим", type: select, proxies: [Prihs Mifa без RU, "⚡ Авто без RU (Prihs Mifa)"]}
+
+  # - {name: Igareck БС, type: select, use: [igareck-white]}
+  # - {name: "⚡ Авто (Igareck БС)", <<: *url-test-common, use: [igareck-white], hidden: true}
+  # - {name: "Igareck БС Режим", type: select, proxies: [Igareck БС, "⚡ Авто (Igareck БС)"]}
+  # - {name: Igareck БС без RU, type: select, use: [igareck-white], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (Igareck БС)", <<: *url-test-common, use: [igareck-white], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "Igareck БС без RU Режим", type: select, proxies: [Igareck БС без RU, "⚡ Авто без RU (Igareck БС)"]}
+
+  # - {name: Igareck ЧС, type: select, use: [igareck-black]}
+  # - {name: "⚡ Авто (Igareck ЧС)", <<: *url-test-common, use: [igareck-black], hidden: true}
+  # - {name: "Igareck ЧС Режим", type: select, proxies: [Igareck ЧС, "⚡ Авто (Igareck ЧС)"]}
+  # - {name: Igareck ЧС без RU, type: select, use: [igareck-black], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (Igareck ЧС)", <<: *url-test-common, use: [igareck-black], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "Igareck ЧС без RU Режим", type: select, proxies: [Igareck ЧС без RU, "⚡ Авто без RU (Igareck ЧС)"]}
+
+  # - {name: BunkerVPN, type: select, use: [bunker]}
+  # - {name: "⚡ Авто (BunkerVPN)", <<: *url-test-common, use: [bunker], hidden: true}
+  # - {name: "BunkerVPN Режим", type: select, proxies: [BunkerVPN, "⚡ Авто (BunkerVPN)"]}
+  # - {name: BunkerVPN без RU, type: select, use: [bunker], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (BunkerVPN)", <<: *url-test-common, use: [bunker], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "BunkerVPN без RU Режим", type: select, proxies: [BunkerVPN без RU, "⚡ Авто без RU (BunkerVPN)"]}
+
+
+  # - {name: PizdukVPN, type: select, use: [pizduk-mix]}
+  # - {name: "⚡ Авто (PizdukVPN)", <<: *url-test-common, use: [pizduk-mix], hidden: true}
+  # - {name: "PizdukVPN Режим", type: select, proxies: [PizdukVPN, "⚡ Авто (PizdukVPN)"]}
+  # - {name: PizdukVPN без RU, type: select, use: [pizduk-mix], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (PizdukVPN)", <<: *url-test-common, use: [pizduk-mix], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "PizdukVPN без RU Режим", type: select, proxies: [PizdukVPN без RU, "⚡ Авто без RU (PizdukVPN)"]}
+
+  # - {name: nzea VPN, type: select, use: [nzea-subscription]}
+  # - {name: "⚡ Авто (nzea VPN)", <<: *url-test-common, use: [nzea-subscription], hidden: true}
+  # - {name: "nzea VPN Режим", type: select, proxies: [nzea VPN, "⚡ Авто (nzea VPN)"]}
+  # - {name: nzea VPN без RU, type: select, use: [nzea-subscription], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (nzea VPN)", <<: *url-test-common, use: [nzea-subscription], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "nzea VPN без RU Режим", type: select, proxies: [nzea VPN без RU, "⚡ Авто без RU (nzea VPN)"]}
+
+  # - {name: Nova VPN, type: select, use: [nova-vpn]}
+  # - {name: "⚡ Авто (Nova VPN)", <<: *url-test-common, use: [nova-vpn], hidden: true}
+  # - {name: "Nova VPN Режим", type: select, proxies: [Nova VPN, "⚡ Авто (Nova VPN)"]}
+  # - {name: Nova VPN без RU, type: select, use: [nova-vpn], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)"}
+  # - {name: "⚡ Авто без RU (Nova VPN)", <<: *url-test-common, use: [nova-vpn], exclude-filter: "(?i)(🇷🇺|russia|россия|рус|\\.ru|\\bru\\b)", hidden: true}
+  # - {name: "Nova VPN без RU Режим", type: select, proxies: [Nova VPN без RU, "⚡ Авто без RU (Nova VPN)"]}
+
+  # # Несвязанные группы
+  # - {name: Proton, type: select, include-all-proxies: true, filter: "Proton"}
+  # - {name: "⚡ Авто (Proton)", <<: *url-test-common, include-all-proxies: true, filter: "Proton", hidden: true}
+  # - {name: "Proton Режим", type: select, proxies: [Proton, "⚡ Авто (Proton)"]}
+
+  # - {name: Cloudflare, type: select, include-all-proxies: true, filter: "(^\\[⭐\\]|^\\[☁️\\]|^\\[🎭\\])"}
+  # - {name: "⚡ Авто (Cloudflare)", <<: *url-test-common, include-all-proxies: true, filter: "(^\\[⭐\\]|^\\[☁️\\]|^\\[🎭\\])", hidden: true}
+  # - {name: "Cloudflare Режим", type: select, proxies: [Cloudflare, "⚡ Авто (Cloudflare)"]}
+
+  # - {name: Llimonix, type: select, include-all-proxies: true, filter: "(^\\[🌍(?: MQ)?\\])"}
+  # - {name: "⚡ Авто (Llimonix)", <<: *url-test-common, include-all-proxies: true, filter: "(^\\[🌍(?: MQ)?\\])", hidden: true}
+  # - {name: "Llimonix Режим", type: select, proxies: [Llimonix, "⚡ Авто (Llimonix)"]}
+
+  # # Служебные пункты
+  - {name: 🕊️ ByeDPI, type: select, hidden: true, proxies: [BYEDPI]}
+  - {name: 🔓 Без VPN, type: select, hidden: true, proxies: [DIRECT]}
+  - {name: ⛔ Блок, type: select, hidden: true, proxies: [REJECT]}
+  - {name: ⏭️ Пропуск, type: select, hidden: true, proxies: [PASS]}
+
+  # - name: Все
+  #   type: select
+  #   proxies:
+  #     - ⛔ Блок
+  #     - ⏭️ Пропуск
+  #     - 🔓 Без VPN
+  #     - 🕊️ ByeDPI
+  #     - Proton Режим
+  #     - Cloudflare Режим
+  #     - Llimonix Режим
+  #     - Prihs Mifa Режим
+  #     - Igareck БС Режим
+  #     - Igareck ЧС Режим
+  #     - BunkerVPN Режим
+  #     - PizdukVPN Режим
+  #     - nzea VPN Режим
+  #     - Nova VPN Режим
+
+  # ==================== ВАРИАНТ 2: Только Авто ====================
+  - {name: "Prihs Mifa", <<: *url-test-common, use: [prihs-mifa]}
+  - {name: "Igareck БС", <<: *url-test-common, use: [igareck-white]}
+  - {name: "Igareck ЧС", <<: *url-test-common, use: [igareck-black]}
+  - {name: "BunkerVPN", <<: *url-test-common, use: [bunker]}
+  - {name: "PizdukVPN", <<: *url-test-common, use: [pizduk-mix]}
+  - {name: "nzea VPN", <<: *url-test-common, use: [nzea-subscription]}
+  - {name: "Nova VPN", <<: *url-test-common, use: [nova-vpn]}
+  - {name: "OpenProxyList", <<: *url-test-common, use: [openproxylist]}
+#proton   - {name: "Proton", <<: *url-test-common, include-all-proxies: true, filter: "Proton"}
+#cf   - {name: "Cloudflare", <<: *url-test-common, include-all-proxies: true, filter: "(^\\[⭐\\]|^\\[☁️\\]|^\\[🎭\\])"}
+#llimonix   - {name: "Llimonix", <<: *url-test-common, include-all-proxies: true, filter: "(^\\[🌍(?: MQ)?\\])"}
+  - {name: "Shadowmere", <<: *url-test-common, use: [shadowmere]}   # кольцо 3
+
+  # @user:groups
+
+  # ==================== Цепи: кольца 1 и 2 ====================
+  # Кольцо 1: как подключаться к узлам кольца 2 (напрямую или через ByeDPI)
+  - name: *ring-1
+    type: select
+    proxies:
+      - 🔓 Без VPN
+      - 🕊️ ByeDPI
+
+  # Кольцо 2: через что подключаться к узлам кольца 3
+  # (Llimonix / Proton / Shadowmere)
+  - name: *ring-2
+    type: select
+    proxies:
+#cf       - Cloudflare
+      - "Prihs Mifa"
+      - "Igareck БС"
+      - "Igareck ЧС"
+      - "BunkerVPN"
+      - "PizdukVPN"
+      - "nzea VPN"
+      - "Nova VPN"
+      - "OpenProxyList"
+      # @user:ring2
+      - "Без VPN"   # отдельный type: direct, не «🔓 Без VPN» из кольца 1
+
+  - name: Все
+    type: select
+    proxies:
+      - "Prihs Mifa"
+      - ⛔ Блок
+      - ⏭️ Пропуск
+      - 🔓 Без VPN
+      - 🕊️ ByeDPI
+#proton       - "Proton"
+#cf       - "Cloudflare"
+#llimonix       - "Llimonix"
+      - "Shadowmere"
+      - "Igareck БС"
+      - "Igareck ЧС"
+      - "BunkerVPN"
+      - "PizdukVPN"
+      - "nzea VPN"
+      - "Nova VPN"
+      - "OpenProxyList"
+      # @user:all
+
+rules:
+  - GEOIP,private,DIRECT,no-resolve
+  # @user:rules
+  - MATCH,Все

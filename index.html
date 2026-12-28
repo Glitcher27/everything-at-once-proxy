@@ -7,189 +7,216 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="page-shell">
+    <div class="bg-glow" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="wrap topbar__inner">
-      <div class="brand">
-        <span class="brand__dot"></span>
-        <div>
-          <div class="brand__title">EAO-PROXY</div>
-          <div class="brand__sub">Mihomo / Concord • FlClash • Clash Verge Rev</div>
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <div class="brand">
+          <span class="brand__dot"></span>
+          <div class="brand__text">
+            <div class="brand__title">EAO-PROXY</div>
+            <div class="brand__sub">Mihomo / Concord • FlClash • Clash Verge Rev</div>
+          </div>
+        </div>
+
+        <div class="raw-bar">
+          <span class="raw-bar__label">Сырой каркас:</span>
+          <a id="raw-link" class="raw-link" href="./template.yaml" target="_blank" rel="noopener">
+            template.yaml
+          </a>
+          <button id="copy-raw-btn" class="btn btn--ghost btn--sm" type="button">Копировать URL</button>
         </div>
       </div>
+    </header>
 
-      <div class="raw-bar">
-        <span class="raw-bar__label">Сырой каркас:</span>
-        <a id="raw-link" class="raw-link" href="./template.yaml" target="_blank" rel="noopener">
-          template.yaml
-        </a>
-        <button id="copy-raw-btn" class="btn btn--ghost btn--sm" type="button">Копировать URL</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap layout">
-    <section class="config-col" aria-label="Настройки конфигуратора">
-      <div class="hero-card">
-        <h1>Сборка прокси-конфига</h1>
-        <p>
-          Настрой источники, ключи и свои правила. Можно скачать готовый <code>.yaml</code>
-          «Всё и сразу» или забрать <code>script.js</code> для автодополнения обновляемого конфига в FlClash.
-        </p>
-      </div>
-
-      <!-- 1. Подписки -->
-      <article class="section-card" data-section="subscriptions">
-        <div class="section-card__head">
-          <div>
-            <h2>Подписки</h2>
-            <p>Публичные списки из реестра и личные URL подписок</p>
-          </div>
-          <span class="badge">Providers</span>
+    <main class="wrap layout">
+      <section class="config-col" aria-label="Настройки конфигуратора">
+        <div class="hero-card">
+          <h1>Сборка прокси-конфига</h1>
+          <p>
+            Настрой источники, ключи и свои правила. Можно скачать готовый <code>.yaml</code>
+            «Всё и сразу» или забрать <code>script.js</code> для автодополнения обновляемого конфига в FlClash.
+          </p>
         </div>
-        <div class="section-card__body">
-          <div class="field-grid">
-            <label class="toggle">
-              <input type="checkbox" data-sub="prihs-mifa" checked />
-              <span>Prihs Mifa</span>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" data-sub="igareck-white" checked />
-              <span>Igareck БС</span>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" data-sub="shadowmere" />
-              <span>Shadowmere (кольцо 3)</span>
-            </label>
-          </div>
-          <label class="field">
-            <span>Свои подписки (по одной ссылке на строку)</span>
-            <textarea id="custom-subs" rows="3" placeholder="https://example.com/sub1
-https://example.com/sub2"></textarea>
-          </label>
-        </div>
-      </article>
 
-      <!-- 2. Cloudflare WARP -->
-      <article class="section-card" data-section="warp">
-        <div class="section-card__head">
-          <div>
-            <h2>Cloudflare WARP</h2>
-            <p>WireGuard / AmneziaWG, MASQUE и эндпоинты Llimonix</p>
+        <!-- 1. Подписки -->
+        <article class="section-card" data-section="subscriptions">
+          <div class="section-card__head">
+            <div>
+              <h2>Подписки</h2>
+              <p>Ссылки на подписки или импорт раздела <code>proxy-providers</code> из YAML</p>
+            </div>
+            <span class="badge">Providers</span>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="mod-warp" />
-            <span>Включить</span>
-          </label>
-        </div>
-        <div class="section-card__body">
-          <div class="field-grid field-grid--2">
+          <div class="section-card__body">
+            <div class="action-tiles" role="group" aria-label="Импорт подписок">
+              <button id="import-yaml-btn" class="tile-btn" type="button">
+                <span class="tile-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                    <path d="M14 3v6h6" />
+                    <path d="M12 17v-6" />
+                    <path d="m9.5 13.5 2.5-2.5 2.5 2.5" />
+                  </svg>
+                </span>
+                <span class="tile-btn__content">
+                  <span class="tile-btn__title">Приложить файл</span>
+                  <span class="tile-btn__desc">YAML с proxy-providers</span>
+                </span>
+              </button>
+              <input id="providers-file-input" type="file" accept=".yaml,.yml,.txt,text/yaml" hidden />
+
+              <button id="paste-sub-btn" class="tile-btn" type="button">
+                <span class="tile-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="8" y="4" width="12" height="16" rx="2" />
+                    <path d="M16 4V3a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v12a1 1 0 0 0 1 1h1" />
+                  </svg>
+                </span>
+                <span class="tile-btn__content">
+                  <span class="tile-btn__title">Вставить</span>
+                  <span class="tile-btn__desc">ссылка из буфера обмена</span>
+                </span>
+              </button>
+            </div>
+
+            <div id="sub-error" class="alert alert--error" role="alert" hidden></div>
+
+            <div id="sub-rows" class="sub-rows" aria-live="polite"></div>
+
+            <div class="sub-footer">
+              <span id="sub-memory-info" class="sub-memory">Параметры из YAML: не загружены</span>
+              <button id="clear-subs-btn" class="btn btn--ghost btn--sm" type="button">Очистить</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Cloudflare WARP -->
+        <article class="section-card" data-section="warp">
+          <div class="section-card__head">
+            <div>
+              <h2>Cloudflare WARP</h2>
+              <p>WireGuard / AmneziaWG, MASQUE и эндпоинты Llimonix</p>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="mod-warp" />
+              <span class="ios-switch__track" aria-hidden="true"></span>
+              <span class="ios-switch__label">Включить</span>
+            </label>
+          </div>
+          <div class="section-card__body">
+            <div class="field-grid field-grid--2">
+              <label class="field">
+                <span>WARP Private Key</span>
+                <input id="warp-key" type="password" placeholder="base64 ключ" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>WARP IPv6</span>
+                <input id="warp-ipv6" type="text" placeholder="fd01:... или пусто" />
+              </label>
+            </div>
+            <div class="field-grid field-grid--3">
+              <label class="ios-switch ios-switch--card">
+                <input type="checkbox" id="mod-masque" />
+                <span class="ios-switch__track" aria-hidden="true"></span>
+                <span class="ios-switch__label">MASQUE</span>
+              </label>
+              <label class="ios-switch ios-switch--card">
+                <input type="checkbox" id="mod-llimonix" />
+                <span class="ios-switch__track" aria-hidden="true"></span>
+                <span class="ios-switch__label">Llimonix relay</span>
+              </label>
+              <label class="ios-switch ios-switch--card">
+                <input type="checkbox" id="mod-llimonix-mq" />
+                <span class="ios-switch__track" aria-hidden="true"></span>
+                <span class="ios-switch__label">Llimonix MQ</span>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. ProtonVPN -->
+        <article class="section-card" data-section="proton">
+          <div class="section-card__head">
+            <div>
+              <h2>ProtonVPN</h2>
+              <p>WireGuard-серверы из реестра и личный ключ</p>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="mod-proton" />
+              <span class="ios-switch__track" aria-hidden="true"></span>
+              <span class="ios-switch__label">Включить</span>
+            </label>
+          </div>
+          <div class="section-card__body">
+            <div class="field-grid field-grid--2">
+              <label class="field">
+                <span>Proton Private Key</span>
+                <input id="proton-key" type="password" placeholder="base64 ключ" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Серверы</span>
+                <select id="proton-preset">
+                  <option value="all">Все из registry.json</option>
+                  <option value="nl-jp">Только NL + JP</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Свои конфигурации -->
+        <article class="section-card" data-section="custom">
+          <div class="section-card__head">
+            <div>
+              <h2>Свои конфигурации</h2>
+              <p>Серверы, Tailscale, YAML-фрагменты и дополнительные правила</p>
+            </div>
+            <span class="badge">YAML / JS</span>
+          </div>
+          <div class="section-card__body">
             <label class="field">
-              <span>WARP Private Key</span>
-              <input id="warp-key" type="password" placeholder="base64 ключ" autocomplete="off" />
-            </label>
-            <label class="field">
-              <span>WARP IPv6</span>
-              <input id="warp-ipv6" type="text" placeholder="fd01:... или пусто" />
-            </label>
-          </div>
-          <div class="field-grid field-grid--3">
-            <label class="toggle">
-              <input type="checkbox" id="mod-masque" />
-              <span>MASQUE</span>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="mod-llimonix" />
-              <span>Llimonix relay</span>
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="mod-llimonix-mq" />
-              <span>Llimonix MQ</span>
-            </label>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. ProtonVPN -->
-      <article class="section-card" data-section="proton">
-        <div class="section-card__head">
-          <div>
-            <h2>ProtonVPN</h2>
-            <p>WireGuard-серверы из реестра и личный ключ</p>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="mod-proton" />
-            <span>Включить</span>
-          </label>
-        </div>
-        <div class="section-card__body">
-          <div class="field-grid field-grid--2">
-            <label class="field">
-              <span>Proton Private Key</span>
-              <input id="proton-key" type="password" placeholder="base64 ключ" autocomplete="off" />
-            </label>
-            <label class="field">
-              <span>Серверы</span>
-              <select id="proton-preset">
-                <option value="all">Все из registry.json</option>
-                <option value="nl-jp">Только NL + JP</option>
-              </select>
-            </label>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4. Свои конфигурации -->
-      <article class="section-card" data-section="custom">
-        <div class="section-card__head">
-          <div>
-            <h2>Свои конфигурации</h2>
-            <p>Серверы, Tailscale, YAML-фрагменты и дополнительные правила</p>
-          </div>
-          <span class="badge">YAML / JS</span>
-        </div>
-        <div class="section-card__body">
-          <label class="field">
-            <span>Дополнительные proxies / фрагмент YAML</span>
-            <textarea id="custom-yaml" rows="4" placeholder="- name: "My VPS"
+              <span>Дополнительные proxies / фрагмент YAML</span>
+              <textarea id="custom-yaml" rows="4" placeholder="- name: "My VPS"
   type: vless"></textarea>
-          </label>
-          <div class="field-grid field-grid--2">
-            <label class="field">
-              <span>Tailscale / заметки</span>
-              <input id="tailscale-note" type="text" placeholder="ip / тег узла (заготовка)" />
             </label>
-            <label class="field">
-              <span>Правила (по одному на строку)</span>
-              <input id="custom-rules" type="text" placeholder="DOMAIN-SUFFIX,example.com,Все" />
-            </label>
+            <div class="field-grid field-grid--2">
+              <label class="field">
+                <span>Tailscale / заметки</span>
+                <input id="tailscale-note" type="text" placeholder="ip / тег узла (заготовка)" />
+              </label>
+              <label class="field">
+                <span>Правила (по одному на строку)</span>
+                <input id="custom-rules" type="text" placeholder="DOMAIN-SUFFIX,example.com,Все" />
+              </label>
+            </div>
           </div>
-        </div>
-      </article>
-    </section>
+        </article>
+      </section>
 
-    <aside class="preview-col" aria-label="Экспорт и предпросмотр">
-      <div class="sticky-panel">
-        <div class="actions">
-          <button id="download-yaml-btn" class="btn btn--primary" type="button">
-            Скачать YAML
-          </button>
-          <button id="download-script-btn" class="btn btn--secondary" type="button">
-            Скачать script.js
-          </button>
-        </div>
+      <aside class="preview-col" aria-label="Экспорт и предпросмотр">
+        <div class="sticky-panel">
+          <div class="actions">
+            <button id="download-yaml-btn" class="btn btn--primary" type="button">
+              Скачать YAML
+            </button>
+            <button id="download-script-btn" class="btn btn--secondary" type="button">
+              Скачать script.js
+            </button>
+          </div>
 
-        <div class="tabs" role="tablist">
-          <button class="tab is-active" data-tab="yaml" type="button">Превью YAML</button>
-          <button class="tab" data-tab="state" type="button">JSON состояния</button>
-        </div>
+          <div class="tabs" role="tablist">
+            <button class="tab is-active" data-tab="yaml" type="button">Превью YAML</button>
+            <button class="tab" data-tab="state" type="button">JSON состояния</button>
+          </div>
 
-        <pre id="preview-box" class="preview-box"><code># Загрузка каркаса...</code></pre>
-        <div id="status-line" class="status-line">Готово к настройке</div>
-      </div>
-    </aside>
-  </main>
+          <pre id="preview-box" class="preview-box"><code># Загрузка каркаса...</code></pre>
+          <div id="status-line" class="status-line">Готово к настройке</div>
+        </div>
+      </aside>
+    </main>
+  </div>
 
   <script src="./script.js"></script>
   <script src="./app.js"></script>
